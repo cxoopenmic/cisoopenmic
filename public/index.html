@@ -546,7 +546,17 @@
       .site-head,.site-head nav a,.theme-toggle { transition:none; }
     }
   </style>
-<link rel="stylesheet" href="/assets/mobile-nav.css?v=3-manifesto-1" /><style>[data-home-group][hidden]{display:none}[data-home-grid="upcoming"],[data-home-grid="past"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}[data-home-group] .event-city{margin:0}[data-home-grid="past"] .event-card{min-height:230px}[data-home-group]:has([data-home-grid="past"]){padding-top:36px;border-top:1px solid rgba(255,255,255,.3)}</style></head>
+<link rel="stylesheet" href="/assets/mobile-nav.css?v=3-manifesto-1" /><style>[data-home-group][hidden]{display:none}[data-home-grid="upcoming"],[data-home-grid="past"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}[data-home-group] .event-city{margin:0}[data-home-grid="past"] .event-card{min-height:230px}[data-home-group]:has([data-home-grid="past"]){padding-top:36px;border-top:1px solid rgba(255,255,255,.3)}</style><style id="city-season-cards">
+article.event-card{min-height:310px;background:radial-gradient(ellipse at top right,#28577a,#101e39 65%)}
+article.event-card .event-content{position:relative;inset:auto;min-height:310px;box-sizing:border-box;justify-content:flex-end}
+article.event-card .event-city a{color:inherit;text-decoration:none}
+.event-seasons{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.event-season-link{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:1px solid #ffffff70;border-radius:4px;background:#071429b3;color:#fff;font-size:.8rem;text-decoration:none}
+.event-season-link:hover{background:#283c58;border-color:#ffae4c}
+article.event-card a:focus-visible{outline:3px solid #ffae4c;outline-offset:3px}
+.event-archive-link{display:block;color:#d2dbea;font-size:.75rem;margin-top:10px;padding:5px 0}
+article.event-card .event-status{font-size:.65rem;line-height:1.5}
+</style></head>
 <body>
   <header class="site-head">
     <a href="/" aria-label="CISO Open Mic"><span class="brand-lockup"><img src="/assets/logo.png" alt="" /></span></a>
@@ -646,76 +656,39 @@
         </div>
 
 <!-- HOME_EVENT_LIST_START --><div data-home-events><section class="event-year-group" data-home-group aria-labelledby="home-upcoming" hidden><h3 class="event-year-label" id="home-upcoming">Upcoming events</h3><div class="event-grid event-grid--2026" data-home-grid="upcoming"></div></section>
-<section class="event-year-group" data-home-group aria-labelledby="home-coming-soon"><h3 class="event-year-label" id="home-coming-soon">Coming soon</h3><div class="event-grid event-grid--2027" data-home-grid="coming-soon"><a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/New_York" href="/us/boston/" aria-label="CISO Open Mic Boston city page">
-          <!-- Boston photography: Andrew Spencer / Unsplash -->
-          <img class="city-photo city-photo--boston" src="/assets/cities/boston.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">2027</span><h4 class="event-city">Boston</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/New_York" href="/us/atlanta/" aria-label="CISO Open Mic Atlanta city page">
-          <!-- Atlanta photography: Jessica Furtney / CC0 -->
-          <img class="city-photo" src="/assets/cities/atlanta.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">2027</span><h4 class="event-city">Atlanta</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Chicago" href="/us/chicago/" aria-label="CISO Open Mic Chicago city page">
-          <!-- Chicago photography: Jeff Brown / Unsplash -->
-          <img class="city-photo" src="/assets/cities/chicago.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">2027</span><h4 class="event-city">Chicago</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Vancouver" href="/ca/vancouver/" aria-label="CISO Open Mic Vancouver city page">
-          <!-- Vancouver photography: Adrian Yu / Unsplash -->
-          <img class="city-photo" src="/assets/cities/vancouver.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">Spring 2027</span><h4 class="event-city">Vancouver</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="Europe/London" href="/uk/london/" aria-label="CISO Open Mic London city page">
-          <!-- London photography: Alev Takil / Unsplash -->
-          <img class="city-photo" src="/assets/cities/london.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">2027</span><h4 class="event-city">London</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Edmonton" href="/ca/calgary/" aria-label="CISO Open Mic Calgary city page">
-          <!-- Calgary photography: Ahmed Zalabany / Unsplash -->
-          <img class="city-photo" src="/assets/cities/calgary.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">Spring 2027</span><h4 class="event-city">Calgary</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Toronto" href="/ca/toronto/" aria-label="CISO Open Mic Toronto city page">
-          <!-- Toronto photography: Structural Photography / Unsplash -->
-          <img class="city-photo city-photo--toronto" src="/assets/cities/toronto.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">Winter 2027</span><h4 class="event-city">Toronto</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Toronto" href="/ca/montreal/" aria-label="CISO Open Mic Montreal city page">
-          <!-- Montreal photography: Aymeric Lamblin / Unsplash -->
-          <img class="city-photo" src="/assets/cities/montreal.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">Winter 2027</span><h4 class="event-city">Montreal</h4><span class="event-status">Coming soon</span></div>
-        </a>
-<a class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Toronto" href="/ca/ottawa/" aria-label="CISO Open Mic Ottawa city page">
-          <!-- Ottawa photography: Benoit Debaix / Unsplash -->
-          <img class="city-photo city-photo--ottawa" src="/assets/cities/ottawa.jpg" alt="" loading="lazy" decoding="async" />
-          <div class="event-content"><span class="event-season">Winter 2027</span><h4 class="event-city">Ottawa</h4><span class="event-status">Coming soon</span></div>
-        </a></div></section>
-<section class="event-year-group" data-home-group aria-labelledby="home-past"><h3 class="event-year-label" id="home-past">Past events</h3><div class="event-grid event-grid--2026" data-home-grid="past"><a class="event-card" data-event-date="2026-10-06" data-event-timezone="America/Toronto" data-event-status="event-complete" href="/draftnight/toronto/" aria-label="CISO Open Mic Draft Night Toronto, October 6, 2026">
-            <img class="city-photo" src="/assets/take-the-mic.webp" alt="" loading="lazy" decoding="async" />
-            <div class="event-content"><span class="event-season">Casual networking &amp; alumni celebration</span><h4 class="event-city">Toronto Draft Night</h4><span class="event-date">Tuesday, October 6, 2026 · 6:00 p.m. till late</span><span class="event-status">Past event · View details →</span></div>
-          </a></div></section></div><script>(()=>{function normalizeListingOrder(value) {
-  if (value === null || value === void 0 || String(value).trim() === "") return null;
-  if (!["string", "number"].includes(typeof value)) return null;
+<section class="event-year-group" data-home-group aria-labelledby="home-coming-soon"><h3 class="event-year-label" id="home-coming-soon">Coming soon</h3><div class="event-grid event-grid--2027" data-home-grid="coming-soon"><article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Edmonton"><!-- Calgary photography: Ahmed Zalabany / Unsplash --><img class="city-photo" src="/assets/cities/calgary.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/ca/calgary/">Calgary</a></h4><div class="event-seasons"><a class="event-season-link" href="/ca/calgary/spring2027/" aria-label="Calgary Spring 2027 event details">Spring 2027</a><a class="event-season-link" href="/ca/calgary/fall2027/" aria-label="Calgary Fall 2027 event details">Fall 2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Toronto"><!-- Montreal photography: Aymeric Lamblin / Unsplash --><img class="city-photo" src="/assets/cities/montreal.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/ca/montreal/">Montreal</a></h4><div class="event-seasons"><a class="event-season-link" href="/ca/montreal/winter2027/" aria-label="Montreal Winter 2027 event details">Winter 2027</a><a class="event-season-link" href="/ca/montreal/fall2027/" aria-label="Montreal Fall 2027 event details">Fall 2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Toronto"><!-- Ottawa photography: Benoit Debaix / Unsplash --><img class="city-photo city-photo--ottawa" src="/assets/cities/ottawa.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/ca/ottawa/">Ottawa</a></h4><div class="event-seasons"><a class="event-season-link" href="/ca/ottawa/winter2027/" aria-label="Ottawa Winter 2027 event details">Winter 2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Toronto"><!-- Toronto photography: Structural Photography / Unsplash --><img class="city-photo city-photo--toronto" src="/assets/cities/toronto.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/ca/toronto/">Toronto</a></h4><div class="event-seasons"><a class="event-season-link" href="/ca/toronto/winter2027/" aria-label="Toronto Winter 2027 event details">Winter 2027</a><a class="event-season-link" href="/ca/toronto/summer2027/" aria-label="Toronto Summer 2027 event details">Summer 2027</a><a class="event-season-link" href="/ca/toronto/fall2027/" aria-label="Toronto Fall 2027 event details">Fall 2027</a></div><span class="event-status">Registration not open yet</span><a class="event-archive-link" href="/draftnight/toronto/">Toronto Draft Night · Past event →</a></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/New_York"><!-- Boston photography: Andrew Spencer / Unsplash --><img class="city-photo city-photo--boston" src="/assets/cities/boston.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/us/boston/">Boston</a></h4><div class="event-seasons"><a class="event-season-link" href="/us/boston/" aria-label="Boston 2027 event details">2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/New_York"><!-- Atlanta photography: Jessica Furtney / CC0 --><img class="city-photo" src="/assets/cities/atlanta.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/us/atlanta/">Atlanta</a></h4><div class="event-seasons"><a class="event-season-link" href="/us/atlanta/" aria-label="Atlanta 2027 event details">2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Chicago"><!-- Chicago photography: Jeff Brown / Unsplash --><img class="city-photo" src="/assets/cities/chicago.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/us/chicago/">Chicago</a></h4><div class="event-seasons"><a class="event-season-link" href="/us/chicago/" aria-label="Chicago 2027 event details">2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Vancouver"><!-- Vancouver photography: Adrian Yu / Unsplash --><img class="city-photo" src="/assets/cities/vancouver.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/ca/vancouver/">Vancouver</a></h4><div class="event-seasons"><a class="event-season-link" href="/ca/vancouver/spring2027/" aria-label="Vancouver Spring 2027 event details">Spring 2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="Europe/London"><!-- London photography: Alev Takil / Unsplash --><img class="city-photo" src="/assets/cities/london.jpg" alt="" loading="lazy" decoding="async" /><div class="event-content"><h4 class="event-city"><a href="/uk/london/">London</a></h4><div class="event-seasons"><a class="event-season-link" href="/uk/london/" aria-label="London 2027 event details">2027</a></div><span class="event-status">Registration not open yet</span></div></article>
+<article class="event-card" data-event-status="coming-soon" data-listing-pinned="false" data-listing-order="" data-event-date="" data-event-timezone="America/Halifax"><div class="event-content"><h4 class="event-city"><a href="/ca/halifax/">Halifax</a></h4><div class="event-seasons"><a class="event-season-link" href="/ca/halifax/spring2027/" aria-label="Halifax Spring 2027 event details">Spring 2027</a></div><span class="event-status">Registration not open yet</span></div></article></div></section>
+<section class="event-year-group" data-home-group aria-labelledby="home-past" hidden><h3 class="event-year-label" id="home-past">Past events</h3><div class="event-grid event-grid--2026" data-home-grid="past"></div></section></div><script>(()=>{function normalizeListingOrder(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  if (!['string', 'number'].includes(typeof value)) return null;
   const order = Number(value);
   return Number.isInteger(order) && order >= 1 && order <= 9999 ? order : null;
 }
 function hasListingPriority(event) {
   return event.listingPinned === true || normalizeListingOrder(event.listingOrder) !== null;
 }
-function isPastEvent(event, now = /* @__PURE__ */ new Date()) {
-  if (event.status === "event-complete") return true;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date || "") || !Number.isFinite(Date.parse(event.date))) return false;
+function isPastEvent(event, now = new Date()) {
+  if (event.status === 'event-complete') return true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date || '') || !Number.isFinite(Date.parse(event.date))) return false;
   let today;
   try {
-    today = new Intl.DateTimeFormat("en-CA", { timeZone: event.timezone || "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+    today = new Intl.DateTimeFormat('en-CA', { timeZone: event.timezone || 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
   } catch {
-    today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+    today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
   }
   return event.date < today;
 }
 function compareDirectoryEvents(a, b) {
   if (a.past !== b.past) return Number(a.past) - Number(b.past);
+  // Overrides never lift a completed event out of history.
   if (!a.past) {
     const pinned = Number(b.event.listingPinned === true) - Number(a.event.listingPinned === true);
     if (pinned) return pinned;
@@ -728,30 +701,27 @@ function compareDirectoryEvents(a, b) {
   return a.past ? b.event.date.localeCompare(a.event.date) : a.event.date.localeCompare(b.event.date);
 }
 (function initializeLandingEvents() {
-  const root5 = document.querySelector("[data-home-events]");
-  if (!root5) return;
-  const cards = [...root5.querySelectorAll(".event-card")];
+  const root = document.querySelector('[data-home-events]');
+  if (!root) return;
+  const cards = [...root.querySelectorAll('.event-card')];
   function refresh() {
-    const entries = cards.map((card) => {
-      const event = { listingPinned: card.dataset.listingPinned === "true", listingOrder: normalizeListingOrder(card.dataset.listingOrder), date: card.dataset.eventDate, timezone: card.dataset.eventTimezone, status: card.dataset.eventStatus };
+    const entries = cards.map(card => {
+      const event = { listingPinned: card.dataset.listingPinned === 'true', listingOrder: normalizeListingOrder(card.dataset.listingOrder), date: card.dataset.eventDate, timezone: card.dataset.eventTimezone, status: card.dataset.eventStatus };
       return { card, event, past: isPastEvent(event) };
     }).sort(compareDirectoryEvents);
     for (const { card, event, past } of entries) {
       if (past) {
-        card.dataset.eventStatus = "event-complete";
-        card.querySelector(".event-status").textContent = "Past event \xB7 View details \u2192";
+        card.dataset.eventStatus = 'event-complete';
+        card.querySelector('.event-status').textContent = 'Past event · View details →';
       }
-      const group = past ? "past" : event.date || hasListingPriority(event) ? "upcoming" : "coming-soon";
-      root5.querySelector(`[data-home-grid="${group}"]`).append(card);
+      const group = past ? 'past' : event.date || hasListingPriority(event) ? 'upcoming' : 'coming-soon';
+      root.querySelector(`[data-home-grid="${group}"]`).append(card);
     }
-    for (const group of root5.querySelectorAll("[data-home-group]")) group.hidden = !group.querySelector(".event-card");
+    for (const group of root.querySelectorAll('[data-home-group]')) group.hidden = !group.querySelector('.event-card');
   }
-  __name(refresh, "refresh");
   refresh();
-  setInterval(refresh, 6e4);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refresh();
-  });
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 })();})();</script><!-- HOME_EVENT_LIST_END -->
       </div>
     </section>
