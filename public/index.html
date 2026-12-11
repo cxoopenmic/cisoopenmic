@@ -581,8 +581,15 @@ article.event-card .event-status{font-size:.65rem;line-height:1.5}
 @media(max-width:420px){.beyond-grid{grid-template-columns:1fr}.beyond-card p{max-width:none}.beyond-mic{padding:40px 0}}
 @media(prefers-reduced-motion:reduce){.beyond-card{transition:none}.beyond-card:hover{transform:none}}
 </style><style id="beyond-product-graphics">
+body.light .beyond-card[href="/radar/"] .beyond-graphic{color:#276a99}
+body.light .beyond-card[href="/amplify/"] .beyond-graphic{color:#b95d10}
+body.light .beyond-card[href="/resonance/"] .beyond-graphic{color:#536d31}
+body.light .beyond-card[href="/echo/"] .beyond-graphic{color:#9b6035}
+body.light .beyond-graphic [stroke]:not([stroke="none"]){stroke:currentColor}
+body.light .beyond-graphic [fill]:not([fill="none"]):not([fill^="url"]){fill:currentColor}
+
 .beyond-card-title{gap:9px;justify-content:flex-start}
-.beyond-graphic{display:block;width:36px;height:36px;flex:0 0 36px;padding:3px;border-radius:8px;background:#111a17;color:#e6ba8b}
+.beyond-graphic{display:block;width:36px;height:36px;flex:0 0 36px;padding:0;background:transparent;color:#e6ba8b}
 .beyond-graphic [stroke],.beyond-graphic g[stroke] path{vector-effect:non-scaling-stroke;stroke-width:.65px}
 .beyond-card-title>span{margin-left:auto;font-size:1rem}
 .beyond-card h3{font-size:1rem}
