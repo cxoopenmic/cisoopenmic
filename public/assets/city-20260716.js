@@ -59,7 +59,7 @@ if (publicHero && siteHead) {
 }
 
 const cityTeam = document.querySelector('.city-team');
-if (cityTeam) {
+if (cityTeam && !cityTeam.hasAttribute('data-event-team')) {
   const pathParts = location.pathname.split('/').filter(Boolean);
   const citySlug = cityTeam.dataset.teamRoster || pathParts[1] || '';
   const groups = cityTeam.querySelectorAll('.team-groups > div');
