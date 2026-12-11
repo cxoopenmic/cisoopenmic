@@ -566,6 +566,20 @@ article.event-card .event-status{font-size:.65rem;line-height:1.5}
 @media(max-width:440px){.event-grid--region{grid-template-columns:1fr}}
 .city-registration-note{font-size:.9rem;line-height:1.5;margin:0 0 24px;color:inherit;opacity:.85;text-align:left;max-width:none}
 @media(min-width:701px) and (max-width:1099px){.event-grid--2027{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style id="beyond-mic-cards">
+.beyond-mic{padding:56px 0 64px;text-align:left;background:var(--bg)}
+.beyond-mic h2{margin:0 0 24px;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em}
+.beyond-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.beyond-card{display:block;padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+.beyond-card-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.beyond-card h3{margin:0;font-size:1.1rem;font-weight:800;letter-spacing:-.025em}
+.beyond-card-title span{color:var(--accent-2);font-size:1.2rem}
+.beyond-card p{margin:14px 0 0;font-size:.85rem;line-height:1.6;color:var(--muted);max-width:24ch}
+.beyond-card:hover{border-color:var(--accent-2);transform:translateY(-2px)}
+.beyond-card:focus-visible{outline:3px solid var(--accent-2);outline-offset:4px}
+@media(max-width:760px){.beyond-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.beyond-grid{grid-template-columns:1fr}.beyond-card p{max-width:none}.beyond-mic{padding:40px 0}}
+@media(prefers-reduced-motion:reduce){.beyond-card{transition:none}.beyond-card:hover{transform:none}}
 </style></head>
 <body>
   <header class="site-head">
@@ -783,7 +797,10 @@ function compareDirectoryEvents(a, b) {
         </div>
       </div>
     </section>
-  <section style="max-width:1100px;margin:48px auto;padding:24px" aria-labelledby="echo-products"><h2 id="echo-products">Beyond the mic</h2><p>Explore the ideas and reflections inspired by our community.</p><nav aria-label="Products" style="display:flex;gap:24px;flex-wrap:wrap"><a href="/radar/">Radar</a><a href="/amplify/">Amplify</a><a href="/resonance/">Resonance</a><a href="/echo/">Echo</a></nav><h3>Echo · Leadership reflections beyond the mic.</h3><p>Leadership reflections inspired by Open Mic conversations. Ideas that linger, questions that develop, and perspectives that change.</p><a href="/echo/">Explore Echo</a></section></main>
+  <section class="beyond-mic" aria-labelledby="echo-products"><div class="section-inner"><h2 id="echo-products">Beyond the mic</h2><div class="beyond-grid"><a class="beyond-card" href="/radar/"><div class="beyond-card-title"><h3>Radar</h3><span aria-hidden="true">↗</span></div><p>Signals and emerging themes worth your attention.</p></a>
+<a class="beyond-card" href="/amplify/"><div class="beyond-card-title"><h3>Amplify</h3><span aria-hidden="true">↗</span></div><p>Insights and questions to bring into the room.</p></a>
+<a class="beyond-card" href="/resonance/"><div class="beyond-card-title"><h3>Resonance</h3><span aria-hidden="true">↗</span></div><p>Shared learning from community conversations.</p></a>
+<a class="beyond-card" href="/echo/"><div class="beyond-card-title"><h3>Echo</h3><span aria-hidden="true">↗</span></div><p>Leadership reflections that stay with you.</p></a></div></div></section></main>
 
 <footer>
   <div>© 2026 CISO Open Mic</div>
