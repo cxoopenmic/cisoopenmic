@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-for (const version of ['v4','v5','v6']) {
+for (const version of ['v4','v5','v6','v7']) {
 const code=readFileSync(new URL('../public/frequencies/player-'+version+'.js',import.meta.url),'utf8');
 const key='/account/events/night/resonance/audio/11111111-1111-4111-8111-111111111111';
 class Element {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM,VirtualConsole} from 'jsdom';
-for (const version of ['v5','v6']) {
+for (const version of ['v5','v6','v7']) {
 const code=readFileSync(new URL('../public/frequencies/player-'+version+'.js',import.meta.url),'utf8');
 const origin='https://cisoopenmic.com';
 const home='/account/resonance?view=frequencies';
