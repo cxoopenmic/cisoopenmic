@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-for (const version of ['v4','v5']) {
+for (const version of ['v4','v5','v6']) {
 const code=readFileSync(new URL('../public/frequencies/player-'+version+'.js',import.meta.url),'utf8');
 const key='/account/events/night/resonance/audio/11111111-1111-4111-8111-111111111111';
 class Element {
@@ -23,7 +23,7 @@ function service(initial={}){
   const body=JSON.parse(options.body);writes.push(body);assert.equal(body.scope,'account-scope');assert.equal(body.audio_id,key.split('/')[6]);assert.equal(body.event_id,'night');
   if(hold)await hold;
   if(body.revision!==(progress[key]?.revision||0))return {status:409,json:async()=>({ok:false,error:'progress_conflict'})};
-  progress[key]={position:body.position,duration:body.duration,revision:body.revision+1,updated:Date.now()};
+  progress[key]={position:body.position,duration:body.duration,revision:body.revision+1,updated:Date.now(),completed:!!body.completed};
   return {status:200,json:async()=>({ok:true,progress:structuredClone(progress[key])})};
  };
  return {fetch,progress,writes,set unavailable(v){unavailable=v;},set hold(v){hold=v;}};
@@ -74,6 +74,12 @@ test(version+' legacy device progress requires an explicit import and never over
  await p.c['[data-import]'].emit('click');await settle();assert.equal(api.progress[key].position,25);
  await p.c['.play-toggle'].emit('click');assert.equal(p.a.currentTime,25);
  const other=await player(api,'en',local);assert.equal(other.c['[data-import]'].events.click,undefined);
+});
+
+if(version==='v6')test('v6 sends completed status separately from a zero-position restart',async()=>{
+ const api=service(),p=await player(api);await p.c['.play-toggle'].emit('click');p.a.currentTime=120;p.a.ended=true;await p.a.emit('ended');await settle();
+ assert.equal(api.writes.at(-1).completed,true);assert.equal(api.progress[key].position,0);
+ const fresh=await player(api);await fresh.c['[data-restart]'].emit('click');await settle();assert.equal(api.progress[key].completed,false);
 });
 
 }
