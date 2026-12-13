@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" aria-hidden="true">
+<circle cx="250" cy="250" r="35" fill="none" stroke="#607b38" stroke-width="1" opacity="0.8703703703703703"/>
+<circle cx="250" cy="250" r="58" fill="none" stroke="#607b38" stroke-width="1" opacity="0.7851851851851852"/>
+<circle cx="250" cy="250" r="80" fill="none" stroke="#607b38" stroke-width="2" opacity="0.7037037037037037"/>
+<circle cx="250" cy="250" r="107" fill="none" stroke="#607b38" stroke-width="1" opacity="0.6037037037037036"/>
+<circle cx="250" cy="250" r="138" fill="none" stroke="#607b38" stroke-width="1" opacity="0.48888888888888893"/>
+<circle cx="250" cy="250" r="174" fill="none" stroke="#607b38" stroke-width="1" opacity="0.3555555555555555"/>
+<circle cx="250" cy="250" r="215" fill="none" stroke="#607b38" stroke-width="1" opacity="0.20370370370370372"/>
+<path d="M35 250H465M250 35V465" stroke="#c4cbbd" stroke-dasharray="2 8"/>
+<circle cx="250" cy="250" r="8" fill="#607b38"/>
+<circle cx="330" cy="250" r="5" fill="#607b38"/>
+<circle cx="250" cy="112" r="5" fill="#607b38"/>
+<circle cx="76" cy="250" r="5" fill="#607b38"/>
+</svg>
