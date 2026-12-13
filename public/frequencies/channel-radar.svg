@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" aria-hidden="true">
+<defs>
+<linearGradient id="sweep">
+<stop stop-color="#386d96" stop-opacity=".02"/>
+<stop offset="1" stop-color="#386d96" stop-opacity=".25"/>
+</linearGradient>
+</defs>
+<circle cx="250" cy="250" r="55" fill="none" stroke="#386d96" opacity=".25"/>
+<circle cx="250" cy="250" r="105" fill="none" stroke="#386d96" opacity=".25"/>
+<circle cx="250" cy="250" r="155" fill="none" stroke="#386d96" opacity=".25"/>
+<circle cx="250" cy="250" r="205" fill="none" stroke="#386d96" opacity=".25"/>
+<path d="M45 250H455M250 45V455" stroke="#386d96" opacity=".25"/>
+<path d="M250 250L250 45A205 205 0 0 1 428 147Z" fill="url(#sweep)"/>
+<path d="M250 250L428 147" stroke="#386d96"/>
+<circle cx="322" cy="177" r="6" fill="#28638f"/>
+<circle cx="322" cy="177" r="14" fill="none" stroke="#386d96" opacity=".4"/>
+<circle cx="156" cy="284" r="6" fill="#28638f"/>
+<circle cx="156" cy="284" r="14" fill="none" stroke="#386d96" opacity=".4"/>
+<circle cx="290" cy="357" r="6" fill="#28638f"/>
+<circle cx="290" cy="357" r="14" fill="none" stroke="#386d96" opacity=".4"/>
+<circle cx="250" cy="250" r="5" fill="#234d6b"/>
+</svg>
