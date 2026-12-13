@@ -60,14 +60,45 @@ test('French labels and duplicate initialization',()=>{
   vm.runInNewContext(source,context);
   assert.equal(header.children.length,1);
 });
-test('every static site header loads a shared menu entry point',()=>{
+test('every static site header loads an entry point that installs the shared menu',()=>{
+  const entryPoints=new Set();
+  for(const name of ['language','city-20260716','account-nav']) {
+    const path='/assets/'+name+'.js';
+    const script=readFileSync(new URL('.'+path,root),'utf8');
+    // Execute the shared bootstrap before the entry point's page-specific behavior.
+    const bootstrap=script.match(/\(\(\) => \{[\s\S]*?\n\}\)\(\);/);
+    assert.ok(bootstrap,'Missing mobile-menu bootstrap: '+path);
+    const appended=[];
+    const document={currentScript:{src:'https://cisoopenmic.com'+path+'?v=current-build'},
+      createElement:tag=>({tag}),head:{append:element=>appended.push(element)}};
+    const context={window:{},document,URL};
+    vm.runInNewContext(bootstrap[0],context);
+    vm.runInNewContext(bootstrap[0],context);
+    assert.equal(appended.length,2,'Menu bootstrap must run only once: '+path);
+    const stylesheet=appended.find(e=>e.tag==='link');
+    const loader=appended.find(e=>e.tag==='script');
+    assert.equal(stylesheet.rel,'stylesheet');
+    for(const [url,expected] of [[stylesheet.href,'/assets/mobile-nav.css'],[loader.src,'/assets/mobile-nav.js']]) {
+      const asset=new URL(url);
+      assert.equal(asset.origin,'https://cisoopenmic.com');
+      assert.equal(asset.pathname,expected);
+      assert.ok(readFileSync(new URL('.'+asset.pathname,root)).length);
+    }
+    entryPoints.add(path);
+  }
   function visit(dir) {
     for(const entry of readdirSync(dir,{withFileTypes:true})) {
       const file=new URL(entry.name+(entry.isDirectory()?'/':''),dir);
       if(entry.isDirectory())visit(file);
       else if(entry.name.endsWith('.html')){
         const html=readFileSync(file,'utf8');
-        if(html.includes('class="site-head"'))assert.match(html,/assets\/(language|city-20260716|account-nav)\.js\?v=menu-20261114/,file.pathname);
+        if(html.includes('class="site-head"')) {
+          const scripts=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/g)];
+          assert.ok(scripts.some(([,src])=>{
+            const url=new URL(src,'https://cisoopenmic.com');
+            return url.origin==='https://cisoopenmic.com' && entryPoints.has(url.pathname);
+          }),'No working shared menu entry point: '+file.pathname);
+        }
       }
     }
   }
