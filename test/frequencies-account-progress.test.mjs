@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-const code=readFileSync(new URL('../public/frequencies/player-v4.js',import.meta.url),'utf8');
+for (const version of ['v4','v5']) {
+const code=readFileSync(new URL('../public/frequencies/player-'+version+'.js',import.meta.url),'utf8');
 const key='/account/events/night/resonance/audio/11111111-1111-4111-8111-111111111111';
 class Element {
  constructor(){this.events={};this.attrs={};this.dataset={};this.children=[];this.classList={toggle(){},add(){},remove(){}};}
@@ -36,13 +37,13 @@ async function player(api,lang='en',localStorage=undefined){
  await vm.runInNewContext(code,{document,window,fetch:api.fetch,localStorage,AbortController,setTimeout,clearTimeout});
  return {a,c:root.children[0].nodes,window,document};
 }
-test('account progress resumes across independent clients without local storage or autoplay',async()=>{
+test(version+' account progress resumes across independent clients without local storage or autoplay',async()=>{
  const api=service();const first=await player(api);await first.c['.play-toggle'].emit('click');first.a.currentTime=47;await first.a.emit('pause');await settle();
  assert.equal(api.progress[key].position,47);
  const second=await player(api);assert.equal(second.a.paused,true);assert.equal(second.c['[data-status]'].textContent,'Resume at 0:47');
  await second.c['.play-toggle'].emit('click');assert.equal(second.a.currentTime,47);assert.equal(second.a.paused,false);
 });
-test('restart and completion sync zero with a revision so an old device cannot resurrect progress',async()=>{
+test(version+' restart and completion sync zero with a revision so an old device cannot resurrect progress',async()=>{
  const api=service({[key]:{position:45,duration:120,revision:1,updated:1}});
  const first=await player(api),stale=await player(api);
  await first.c['[data-restart]'].emit('click');await settle();assert.equal(api.progress[key].position,0);
@@ -50,27 +51,29 @@ test('restart and completion sync zero with a revision so an old device cannot r
  assert.equal(api.progress[key].position,0);assert.match(stale.c['[data-progress-note]'].textContent,/changed on another device/);
  const fresh=await player(api);await fresh.c['.play-toggle'].emit('click');fresh.a.currentTime=120;fresh.a.ended=true;await fresh.a.emit('ended');await settle();assert.equal(api.progress[key].position,0);
 });
-test('outages are visible without blocking playback and reconnecting retries saves',async()=>{
+test(version+' outages are visible without blocking playback and reconnecting retries saves',async()=>{
  const api=service();api.unavailable=true;const p=await player(api);assert.match(p.c['[data-progress-note]'].textContent,/Not synced/);
  await p.c['.play-toggle'].emit('click');assert.equal(p.a.paused,false);p.a.currentTime=35;p.a.paused=true;await p.a.emit('pause');
  api.unavailable=false;await p.c['.play-toggle'].emit('click');await settle();assert.equal(api.progress[key].position,35);assert.match(p.c['[data-progress-note]'].textContent,/synced to your account/);
  api.unavailable=true;p.a.currentTime=50;await p.a.emit('pause');await settle();assert.match(p.c['[data-progress-note]'].textContent,/Not synced/);
  api.unavailable=false;await p.a.emit('pause');await settle();assert.equal(api.progress[key].position,50);
 });
-test('concurrent events serialize saves and retain the newest queued position',async()=>{
+test(version+' concurrent events serialize saves and retain the newest queued position',async()=>{
  const api=service();const p=await player(api);await p.c['.play-toggle'].emit('click');let release;api.hold=new Promise(resolve=>{release=resolve;});
  p.a.currentTime=10;await p.a.emit('pause');p.a.currentTime=25;await p.a.emit('seeked');p.a.currentTime=30;await p.window.emit('pagehide');
  assert.equal(api.writes.length,1);api.hold=null;release();await settle();assert.equal(api.progress[key].position,30);assert.deepEqual(api.writes.map(w=>w.revision),[0,1]);
 });
-test('French sync state, skipping and seek retain media behavior',async()=>{
+test(version+' French sync state, skipping and seek retain media behavior',async()=>{
  const api=service();const p=await player(api,'fr');await p.c['.play-toggle'].emit('click');await p.c['[data-forward]'].emit('click');assert.equal(p.a.currentTime,15);await p.c['[data-back]'].emit('click');assert.equal(p.a.currentTime,0);
  p.c.input.value='50';await p.c.input.emit('change');assert.equal(p.a.currentTime,60);await p.a.emit('seeked');await settle();assert.match(p.c['[data-progress-note]'].textContent,/synchronisée avec votre compte/);
 });
 
-test('legacy device progress requires an explicit import and never overrides account progress',async()=>{
+test(version+' legacy device progress requires an explicit import and never overrides account progress',async()=>{
  const local={getItem:()=>JSON.stringify({[key]:{position:25,duration:120,updated:Date.now()}})};
  const api=service();const p=await player(api,'en',local);assert.equal(api.writes.length,0);assert.equal(p.c['[data-import]'].hidden,false);
  await p.c['[data-import]'].emit('click');await settle();assert.equal(api.progress[key].position,25);
  await p.c['.play-toggle'].emit('click');assert.equal(p.a.currentTime,25);
  const other=await player(api,'en',local);assert.equal(other.c['[data-import]'].events.click,undefined);
 });
+
+}
