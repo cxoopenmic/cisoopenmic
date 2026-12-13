@@ -19,7 +19,7 @@
       ).sort((a,b) => b[1].updated - a[1].updated).slice(0,100));
     } catch { return {}; }
   };
-  const skipIcon = forward => `<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><g${forward ? ' transform="translate(32 0) scale(-1 1)"' : ''}><path d="M8 8a12 12 0 1 1-3 10M8 3v5H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="16" y="21" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif" font-size="11" font-weight="600">15</text></svg>`;
+  const skipIcon = forward => `<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><g${forward ? ' transform="translate(32 0) scale(-1 1)"' : ''}><path d="M16 6a11 11 0 1 1-11 11M20 2l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="16" y="21" text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif" font-size="11" font-weight="600">15</text></svg>`;
   const refreshBookmarks = (reveal = false) => {
     const section = document.querySelector('[data-continue-listening]');
     // Do not move the player by inserting a new section while someone listens.
