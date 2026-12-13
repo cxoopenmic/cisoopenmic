@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM,VirtualConsole} from 'jsdom';
-const code=readFileSync(new URL('../public/frequencies/player-v5.js',import.meta.url),'utf8');
+for (const version of ['v5','v6']) {
+const code=readFileSync(new URL('../public/frequencies/player-'+version+'.js',import.meta.url),'utf8');
 const origin='https://cisoopenmic.com';
 const home='/account/resonance?view=frequencies';
 const library=home+'&tab=library',channels=home+'&tab=channels';
@@ -21,10 +22,12 @@ async function fixture(){
  w.HTMLMediaElement.prototype.play=async function(){const s=state(this);s.plays++;s.paused=false;if(!Number.isFinite(s.duration)){s.duration=120;this.dispatchEvent(new w.Event('loadedmetadata'));}this.dispatchEvent(new w.Event('play'));this.dispatchEvent(new w.Event('playing'));};
  w.HTMLMediaElement.prototype.pause=function(){const s=state(this);if(!s.paused){s.paused=true;this.dispatchEvent(new w.Event('pause'));}};
  w.HTMLMediaElement.prototype.load=function(){const s=state(this);s.loads++;s.time=0;s.duration=NaN;this.dispatchEvent(new w.Event('emptied'));};w.scrollTo=()=>{};
- let denied=false,fail=false,holdLibrary=null;const progress={},writes=[],requests=[];
+ let denied=false,fail=false,holdLibrary=null,progressDenied=false;const progress={},writes=[],requests=[];
  w.fetch=async (url,options={})=>{
   const href=String(url);requests.push(href);
+  if(href==='/account/resonance/saved')return {status:200,json:async()=>({ok:true,scope:'account',saved:{}})};
   if(href==='/account/resonance/progress'){
+   if(progressDenied)return {status:401,json:async()=>({ok:false})};
    if(options.method==='POST') {const input=JSON.parse(options.body),key=`/account/events/${input.event_id}/resonance/audio/${input.audio_id}`;writes.push(input);progress[key]={position:input.position,duration:input.duration,revision:(progress[key]?.revision||0)+1,updated:Date.now()};return {status:200,json:async()=>({ok:true,progress:progress[key]})};}
    return {status:200,json:async()=>({ok:true,scope:'account',progress:structuredClone(progress)})};
   }
@@ -36,33 +39,49 @@ async function fixture(){
  await w.eval(code);
  const click=label=>{const el=[...w.document.querySelectorAll('a,button')].find(e=>e.textContent===label||e.getAttribute('aria-label')===label);assert.ok(el,label);el.click();return el;};
  const navigate=async label=>{click(label);await settle();};
- return {w,dom,state,click,navigate,writes,requests,progress,set denied(v){denied=v;},set fail(v){fail=v;},set holdLibrary(v){holdLibrary=v;}};
+ return {w,dom,state,click,navigate,writes,requests,progress,set progressDenied(v){progressDenied=v;},set denied(v){denied=v;},set fail(v){fail=v;},set holdLibrary(v){holdLibrary=v;}};
 }
-test('one stable audio element keeps time and playback through Home, Library, Channels, recording and Back',async t=>{
+test(version+' one stable audio element keeps time and playback through Home, Library, Channels, recording and Back',async t=>{
  const f=await fixture();t.after(()=>f.dom.window.close());f.click('Play');await settle();const a=f.w.document.querySelector('[data-frequency-media] audio');a.currentTime=42;
  await f.navigate('Library');assert.equal(a.paused,false);assert.equal(a.currentTime,42);assert.equal(f.w.document.querySelector('h1').textContent,'library');assert.equal(f.w.document.activeElement.tagName,'H1');
  await f.navigate('Channels');await f.navigate('Home');assert.equal(f.w.document.querySelectorAll('audio').length,1);assert.equal(f.w.document.querySelector('audio'),a);assert.equal(f.state(a).plays,1);
  f.w.document.querySelector('[data-mini-open]').click();await settle();assert.equal(f.w.location.pathname,'/account/events/night-1/resonance');assert.equal(a.paused,false);
  const popped=new Promise(resolve=>f.w.addEventListener('popstate',resolve,{once:true}));f.w.history.back();await popped;await settle();assert.equal(f.w.location.pathname,'/account/resonance');assert.equal(a.currentTime,42);
 });
-test('mini controls pause/resume and close saves position while releasing media',async t=>{
+test(version+' mini controls pause/resume and close saves position while releasing media',async t=>{
  const f=await fixture();t.after(()=>f.dom.window.close());f.click('Play');await settle();const a=f.w.document.querySelector('audio');a.currentTime=37;await f.navigate('Library');
  f.click('Pause recording');await settle();assert.equal(a.paused,true);assert.equal(f.progress[audioPath(1)].position,37);
  f.click('Resume recording');await settle();assert.equal(a.paused,false);
  f.click('Close player');await settle();assert.equal(a.paused,true);assert.ok(f.state(a).loads>0);assert.equal(f.w.document.querySelector('.mini-player').hidden,true);assert.equal(f.progress[audioPath(1)].position,37);
 });
-test('switching recording pauses the first and navigation cleans up inactive media',async t=>{
+test(version+' switching recording pauses the first and navigation cleans up inactive media',async t=>{
  const f=await fixture();t.after(()=>f.dom.window.close());f.click('Play');await settle();const first=f.w.document.querySelector('audio');
  await f.navigate('Library');await f.navigate('Second recording');f.click('Play');await settle();assert.equal(first.paused,true);assert.equal(f.w.document.querySelector('[data-mini-title]').textContent,'Recording 2');
  await f.navigate('Channels');assert.equal(f.w.document.querySelectorAll('audio').length,1);assert.equal(f.w.document.querySelector('audio').getAttribute('src'),audioPath(2));
 });
-test('withdrawal stops buffered playback; network failure keeps the current view with a retry message',async t=>{
+test(version+' withdrawal stops buffered playback; network failure keeps the current view with a retry message',async t=>{
  const f=await fixture();t.after(()=>f.dom.window.close());f.click('Play');await settle();const a=f.w.document.querySelector('audio');
  f.fail=true;await f.navigate('Library');assert.equal(f.w.document.querySelector('h1').textContent,'Home');assert.equal(f.w.document.querySelector('[role=alert]').hidden,false);assert.equal(a.paused,false);
  f.fail=false;f.denied=true;await f.navigate('Library');assert.equal(a.paused,true);assert.equal(f.w.document.querySelector('.mini-player').hidden,true);
 });
-test('latest navigation wins and modified/external links retain normal browser behavior',async t=>{
+test(version+' latest navigation wins and modified/external links retain normal browser behavior',async t=>{
  const f=await fixture();t.after(()=>f.dom.window.close());let release;f.holdLibrary=new Promise(resolve=>{release=resolve;});f.click('Library');await f.navigate('Channels');f.holdLibrary=null;release();await settle();assert.equal(f.w.document.querySelector('h1').textContent,'channels');
  const link=[...f.w.document.querySelectorAll('a')].find(e=>e.textContent==='Home');const modified=new f.w.MouseEvent('click',{bubbles:true,cancelable:true,button:0,ctrlKey:true});link.dispatchEvent(modified);assert.equal(modified.defaultPrevented,false);
  const external=[...f.w.document.querySelectorAll('a')].find(e=>e.textContent==='Radar articles');const event=new f.w.MouseEvent('click',{bubbles:true,cancelable:true,button:0});external.dispatchEvent(event);assert.equal(event.defaultPrevented,false);
 });
+
+if(version==='v6')test('v6 hides the mini-player on Now Playing and restores it when browsing',async t=>{
+ const f=await fixture();t.after(()=>f.w.close());
+ const root=f.w.document.querySelector('[data-frequency-player]');
+ const article=f.w.document.createElement('article');article.dataset.nowPlaying='';root.replaceWith(article);article.append(root);
+ f.click('Play');await settle();const audio=f.w.document.querySelector('audio');
+ assert.equal(f.w.document.querySelector('.mini-player').hidden,true);
+ await f.navigate('Library');assert.equal(f.w.document.querySelector('.mini-player').hidden,false);assert.equal(audio.paused,false);
+});
+
+if(version==='v6')test('v6 clears buffered playback when account access is lost but survey HTML remains available',async t=>{
+ const f=await fixture();t.after(()=>f.w.close());f.click('Play');await settle();const audio=f.w.document.querySelector('audio');
+ f.progressDenied=true;await f.navigate('Library');assert.equal(audio.paused,true);assert.equal(f.w.document.querySelector('.mini-player').hidden,true);
+});
+
+}
